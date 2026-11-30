@@ -1568,13 +1568,17 @@ export function startCurrentAffairsScheduler(
   onPublished?: () => void
 ): () => void {
   const bootTimer = setTimeout(() => {
-    const cfg = getCaAutomationConfig(db);
-    if (!cfg.autoRefreshEnabled) return;
-    const countRow = db.prepare('SELECT COUNT(*) AS cnt FROM ca_news WHERE enabled = 1').get() as { cnt: number };
-    const lastMs = cfg.lastRunAt ? Date.parse(cfg.lastRunAt) : 0;
-    const stale = !lastMs || Date.now() - lastMs >= 10 * 60 * 1000;
-    if (Number(countRow?.cnt || 0) < 4 || stale) {
-      void runCurrentAffairsIngestion(db, getGeminiClient, 8, { onTokensUsed, onPublished });
+    try {
+      const cfg = getCaAutomationConfig(db);
+      if (!cfg.autoRefreshEnabled) return;
+      const countRow = db.prepare('SELECT COUNT(*) AS cnt FROM ca_news WHERE enabled = 1').get() as { cnt: number };
+      const lastMs = cfg.lastRunAt ? Date.parse(cfg.lastRunAt) : 0;
+      const stale = !lastMs || Date.now() - lastMs >= 10 * 60 * 1000;
+      if (Number(countRow?.cnt || 0) < 4 || stale) {
+        void runCurrentAffairsIngestion(db, getGeminiClient, 8, { onTokensUsed, onPublished });
+      }
+    } catch (err) {
+      console.error('Current affairs boot check warning:', err);
     }
   }, 4500);
 
@@ -1582,23 +1586,27 @@ export function startCurrentAffairsScheduler(
 
   // Poll scheduler every 5 minutes (supports 5-min priority official feeds & 10-min full RSS refresh)
   const interval = setInterval(() => {
-    const cfg = getCaAutomationConfig(db);
-    if (!cfg.autoRefreshEnabled) return;
-    const nowMs = Date.now();
-    const lastMs = cfg.lastRunAt ? Date.parse(cfg.lastRunAt) : 0;
-    const fullIntervalMs = Math.max(5, cfg.refreshIntervalMinutes || 10) * 60 * 1000;
-    const priorityIntervalMs = Math.max(5, cfg.priorityIntervalMinutes || 5) * 60 * 1000;
+    try {
+      const cfg = getCaAutomationConfig(db);
+      if (!cfg.autoRefreshEnabled) return;
+      const nowMs = Date.now();
+      const lastMs = cfg.lastRunAt ? Date.parse(cfg.lastRunAt) : 0;
+      const fullIntervalMs = Math.max(5, cfg.refreshIntervalMinutes || 10) * 60 * 1000;
+      const priorityIntervalMs = Math.max(5, cfg.priorityIntervalMinutes || 5) * 60 * 1000;
 
-    if (!lastMs || nowMs - lastMs >= fullIntervalMs) {
-      lastPriorityCheckMs = nowMs;
-      void runCurrentAffairsIngestion(db, getGeminiClient, 8, { onTokensUsed, onPublished });
-    } else if (nowMs - lastPriorityCheckMs >= priorityIntervalMs) {
-      lastPriorityCheckMs = nowMs;
-      void runCurrentAffairsIngestion(db, getGeminiClient, 5, {
-        priorityOnly: true,
-        onTokensUsed,
-        onPublished,
-      });
+      if (!lastMs || nowMs - lastMs >= fullIntervalMs) {
+        lastPriorityCheckMs = nowMs;
+        void runCurrentAffairsIngestion(db, getGeminiClient, 8, { onTokensUsed, onPublished });
+      } else if (nowMs - lastPriorityCheckMs >= priorityIntervalMs) {
+        lastPriorityCheckMs = nowMs;
+        void runCurrentAffairsIngestion(db, getGeminiClient, 5, {
+          priorityOnly: true,
+          onTokensUsed,
+          onPublished,
+        });
+      }
+    } catch (err) {
+      console.error('Current affairs scheduler warning:', err);
     }
   }, 5 * 60 * 1000);
 

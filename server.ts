@@ -129,7 +129,30 @@ import type {
   VisualDiagramType,
 } from './src/types/exam.ts';
 
-const PORT = Number(process.env.PORT) || 3000;
+function getCliArg(name: string): string | undefined {
+  const prefix = `--${name}=`;
+  for (let i = 2; i < process.argv.length; i += 1) {
+    const arg = process.argv[i];
+    if (arg === `--${name}` && i + 1 < process.argv.length) {
+      return process.argv[i + 1];
+    }
+    if (arg.startsWith(prefix)) {
+      return arg.slice(prefix.length);
+    }
+  }
+  return undefined;
+}
+
+const cliPort = Number(getCliArg('port'));
+const envPort = Number(process.env.PORT);
+const nginxPort = Number(process.env.NGINX_PORT);
+const safeEnvPort =
+  Number.isFinite(envPort) && envPort > 0 && envPort !== nginxPort ? envPort : undefined;
+const PORT =
+  Number.isFinite(cliPort) && cliPort > 0
+    ? cliPort
+    : safeEnvPort || Number(process.env.DEFAULT_APP_PORT) || 3000;
+const HOST = getCliArg('host')?.trim() || '0.0.0.0';
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 function resolveStableSessionSecret(): string {
@@ -6136,8 +6159,8 @@ export function getExamRatioApp(): Promise<Express> {
 if (!IS_VERCEL && process.env.EXAMRATIO_NO_LISTEN !== '1') {
   getExamRatioApp()
     .then((app) => {
-      app.listen(PORT, '0.0.0.0', () => {
-        console.log(`ExamRatio server running on http://0.0.0.0:${PORT}`);
+      app.listen(PORT, HOST, () => {
+        console.log(`ExamRatio server running on http://${HOST}:${PORT}`);
         startCurrentAffairsScheduler(
           db,
           getGeminiClient,
