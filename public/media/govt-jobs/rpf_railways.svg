@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220' role='img' aria-label='RAILWAY PROTECTION FORCE'>
+  <defs>
+    <linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#172554'/>
+      <stop offset='100%' stop-color='#0F766E'/>
+    </linearGradient>
+    <pattern id='grid' width='28' height='28' patternUnits='userSpaceOnUse'>
+      <path d='M 28 0 L 0 0 0 28' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/>
+    </pattern>
+  </defs>
+  <rect width='640' height='220' fill='url(#g)'/>
+  <rect width='640' height='220' fill='url(#grid)'/>
+  <circle cx='565' cy='45' r='92' stroke='rgba(255,255,255,0.1)' stroke-width='1.5' fill='none'/>
+  <circle cx='565' cy='45' r='58' stroke='#38BDF8' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='6 4' fill='none'/>
+  <g transform='translate(28, 50)'>
+    <rect x='0' y='0' width='120' height='120' rx='24' fill='rgba(255,255,255,0.08)' stroke='rgba(255,255,255,0.22)' stroke-width='1.5'/>
+    <path d='M60 30L84 40V60C84 76 73 87 60 92C47 87 36 76 36 60V40L60 30Z' stroke='#38BDF8' stroke-width='3' fill='rgba(255,255,255,0.08)'/><path d='M52 60L58 66L70 53' stroke='#38BDF8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/>
+  </g>
+  <text x='174' y='78' fill='#38BDF8' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='14' font-weight='800' letter-spacing='3'>OFFICIAL RECRUITMENT NOTICE · RPF</text>
+  <text x='174' y='118' fill='#FFFFFF' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='25' font-weight='800'>RAILWAY PROTECTION FORCE</text>
+  <text x='174' y='150' fill='rgba(255,255,255,0.82)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='15' font-weight='500'>Ministry of Railways · Security Wing</text>
+  <rect x='174' y='168' width='140' height='4' rx='2' fill='#38BDF8'/>
+</svg>

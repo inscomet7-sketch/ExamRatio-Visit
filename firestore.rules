@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserPublicProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'targetExam', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'username', 'displayName', 'targetExam', 'photoURL', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && (!('username' in data) || (data.username is string && data.username.size() >= 3 && data.username.size() <= 30 && data.username.matches('^[a-z0-9_.-]{3,30}$')))
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.targetExam is string && data.targetExam.size() <= 60
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500 && (data.photoURL == '' || data.photoURL.matches('^https://.*') || data.photoURL.matches('^/uploads/.*'))))
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'emailVerified', 'selectedExams', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'emailVerified', 'selectedExams', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() <= 120
+        && data.emailVerified is bool
+        && data.selectedExams is list && data.selectedExams.size() <= 12
+        && (data.selectedExams.size() == 0 || data.selectedExams[0] is string)
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidUserSubscriptionRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'paymentId', 'orderId', 'planId', 'planName', 'amountInr', 'startedAt', 'expiresAt', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'paymentId', 'orderId', 'planId', 'planName', 'amountInr', 'startedAt', 'expiresAt', 'status', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.paymentId is string && data.paymentId.size() <= 80
+        && data.orderId is string && data.orderId.size() <= 80
+        && data.planId is string && data.planId.size() <= 32
+        && data.planName is string && data.planName.size() <= 80
+        && (data.amountInr is int || data.amountInr is float) && data.amountInr >= 0
+        && data.startedAt is string && data.startedAt.size() <= 64
+        && data.expiresAt is string && data.expiresAt.size() <= 64
+        && data.status is string && data.status in ['active', 'cancelled', 'expired', 'free']
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    // Startup connectivity check document (non-PII, read-only)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Public non-PII student profile (owner-only read/write, no list scraping)
+    match /users/{userId}/public/profile {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublicProfile(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublicProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'displayName', 'targetExam', 'photoURL', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Owner-only private PII & exam preferences
+    match /users/{userId}/private/info {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivateInfo(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivateInfo(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'emailVerified', 'selectedExams', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Owner-only verified subscription state
+    match /users/{userId}/private/subscription {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserSubscriptionRecord(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserSubscriptionRecord(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['paymentId', 'orderId', 'planId', 'planName', 'amountInr', 'startedAt', 'expiresAt', 'status', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

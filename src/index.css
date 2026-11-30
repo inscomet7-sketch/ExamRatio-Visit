@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Mode Tokens — Clean Royal Blue & Crisp White */
+    --er-bg: #F4F7FB;
+    --er-card: #FFFFFF;
+    --er-card-alt: #EEF2F8;
+    --er-elevated: #F8FAFC;
+    --er-accent: #2563EB;
+    --er-accent-hover: #1D4ED8;
+    --er-accent-text: #1D4ED8;
+    --er-on-accent: #FFFFFF;
+    --er-text: #0F172A;
+    --er-text-secondary: #475569;
+    --er-text-muted: #64748B;
+    --er-border: #DDE5F0;
+    --er-track: #E2E8F0;
+    --er-success: #16A34A;
+    --er-danger: #DC2626;
+    --er-nav-bg: #1D4ED8;
+    --er-diagonal-line: rgba(37, 99, 235, 0.06);
+  }
+
+  .dark {
+    /* Dark Mode — Deep Navy Slate & Electric Blue */
+    --er-bg: #0B1120;
+    --er-card: #131C31;
+    --er-card-alt: #1A2642;
+    --er-elevated: #0F172A;
+    --er-accent: #3B82F6;
+    --er-accent-hover: #2563EB;
+    --er-accent-text: #60A5FA;
+    --er-on-accent: #FFFFFF;
+    --er-text: #F8FAFC;
+    --er-text-secondary: #CBD5E1;
+    --er-text-muted: #94A3B8;
+    --er-border: #24324D;
+    --er-track: #1E293B;
+    --er-success: #22C55E;
+    --er-danger: #EF4444;
+    --er-nav-bg: #0F2557;
+    --er-diagonal-line: rgba(59, 130, 246, 0.08);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--er-bg);
+    color: var(--er-text);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--er-bg);
+    color: var(--er-text);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle diagonal architectural stripes motif */
+.er-diagonal-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 14px,
+    var(--er-diagonal-line) 14px,
+    var(--er-diagonal-line) 15px
+  );
+}
+
+/* Primary Royal Blue CTA Button */
+.er-btn-primary {
+  background-color: var(--er-accent);
+  color: var(--er-on-accent);
+  font-weight: 700;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 160ms ease;
+}
+
+.er-btn-primary:hover:not(:disabled) {
+  background-color: var(--er-accent-hover);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+
+.er-btn-primary:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Interactive Press States */
+.er-press-icon,
+.er-press-btn,
+.er-press-card {
+  transform-origin: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.er-press-icon {
+  transition:
+    transform 165ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 165ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.er-press-icon svg {
+  transition: transform 165ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.er-press-icon:active {
+  transform: scale(0.92);
+  opacity: 0.85;
+}
+
+.er-press-btn {
+  transition:
+    transform 165ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 165ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.er-press-btn:active:not(:disabled) {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.er-press-card {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.er-press-card .er-icon-box {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .er-press-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.25);
+  }
+}
+
+.er-press-card:active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+.er-press-card:active .er-icon-box {
+  transform: scale(0.92);
+}
+
+@keyframes erViewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: erViewEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes erSectionEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-section-enter {
+  animation: erSectionEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes erPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translate3d(0, 12px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-pop-in {
+  animation: erPopIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes erShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.er-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--er-card) 25%,
+    rgba(37, 99, 235, 0.12) 50%,
+    var(--er-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: erShimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.er-protected-pdf-reader {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .er-protected-pdf-reader {
+    display: none !important;
+  }
+}
+

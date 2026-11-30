@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Remix Remix ExamRatio — SSC \u0026 Railway Exam Prep",
+  "description": "Practice Smart. Crack Exams. Bilingual SSC \u0026 Railway exam preparation platform with topic-wise practice, PYQs, full-length mock tests, wrong question tracker, and performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

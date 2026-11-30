@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220' role='img' aria-label='OFFICIAL RECRUITMENT PORTAL'>
+  <defs>
+    <linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' stop-color='#0B1E49'/>
+      <stop offset='100%' stop-color='#1E40AF'/>
+    </linearGradient>
+    <pattern id='grid' width='28' height='28' patternUnits='userSpaceOnUse'>
+      <path d='M 28 0 L 0 0 0 28' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/>
+    </pattern>
+  </defs>
+  <rect width='640' height='220' fill='url(#g)'/>
+  <rect width='640' height='220' fill='url(#grid)'/>
+  <circle cx='565' cy='45' r='92' stroke='rgba(255,255,255,0.1)' stroke-width='1.5' fill='none'/>
+  <circle cx='565' cy='45' r='58' stroke='#F59E0B' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='6 4' fill='none'/>
+  <g transform='translate(28, 50)'>
+    <rect x='0' y='0' width='120' height='120' rx='24' fill='rgba(255,255,255,0.08)' stroke='rgba(255,255,255,0.22)' stroke-width='1.5'/>
+    <circle cx='60' cy='58' r='26' stroke='#F59E0B' stroke-width='2.5' fill='rgba(255,255,255,0.08)'/><circle cx='60' cy='58' r='16' stroke='#FFFFFF' stroke-width='1.5' stroke-dasharray='3 3' fill='none'/><rect x='42' y='80' width='36' height='5' rx='2.5' fill='#F59E0B'/>
+  </g>
+  <text x='174' y='78' fill='#F59E0B' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='14' font-weight='800' letter-spacing='3'>OFFICIAL RECRUITMENT NOTICE · GOVT</text>
+  <text x='174' y='118' fill='#FFFFFF' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='25' font-weight='800'>OFFICIAL RECRUITMENT PORTAL</text>
+  <text x='174' y='150' fill='rgba(255,255,255,0.82)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='15' font-weight='500'>Central & State Examination Notification</text>
+  <rect x='174' y='168' width='140' height='4' rx='2' fill='#F59E0B'/>
+</svg>

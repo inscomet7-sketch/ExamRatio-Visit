@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Connectivity verification document for startup Firestore check.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Whether connection check succeeded."
+        }
+      }
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-sensitive public student profile metadata synced with Firebase Auth.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_.-]{3,30}$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "targetExam": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "displayName", "targetExam", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII and exam preferences stored separately from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "selectedExams": {
+          "type": "array",
+          "description": "Up to 12 selected target exams."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "email", "emailVerified", "selectedExams", "updatedAt"]
+    },
+    "UserSubscriptionRecord": {
+      "title": "UserSubscriptionRecord",
+      "description": "Verified Razorpay subscription state and expiry stored privately per authenticated student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "planId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "amountInr": {
+          "type": "number"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "cancelled", "expired", "free"],
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "uid",
+        "paymentId",
+        "orderId",
+        "planId",
+        "planName",
+        "amountInr",
+        "startedAt",
+        "expiresAt",
+        "status",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Connectivity check path for getDocFromServer(doc(db, 'test', 'connection'))."
+    },
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public non-PII student profile."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only private PII and selected exams."
+    },
+    "/users/{userId}/private/subscription": {
+      "schema": { "$ref": "#/entities/UserSubscriptionRecord" },
+      "description": "Owner-only verified Razorpay subscription record."
+    }
+  }
+}
